@@ -1,31 +1,184 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>To-Do List</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dockerized Django Todo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .count {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .task-title {
+            flex: 1;
+            color: #1e293b;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .toggle-btn,
+        .delete-btn {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .toggle-btn {
+            background: #16a34a;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .empty {
+            text-align: center;
+            color: #94a3b8;
+            padding: 30px;
+        }
+
+        .docker-info {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>My To-Do List</h1>
+<div class="container">
 
-    <a href="{% url 'add_task' %}">Add New Task</a>
+    <h1>🐳 Django Todo App</h1>
 
-    <ul>
-        {% for task in tasks %}
-        <li>
+    <p class="subtitle">
+        Experiment 15 • Dockerized Application
+    </p>
+
+    <div class="top">
+        <span class="count">{{ tasks|length }} Tasks</span>
+
+        <a href="{% url 'add_task' %}" class="add-btn">
+            + Add New Task
+        </a>
+    </div>
+
+    {% for task in tasks %}
+
+        <div class="task">
+
             {% if task.completed %}
-                <s>{{ task.title }}</s>
+                <span class="task-title completed">
+                    {{ task.title }}
+                </span>
             {% else %}
-                {{ task.title }}
+                <span class="task-title">
+                    {{ task.title }}
+                </span>
             {% endif %}
 
-            <a href="{% url 'toggle_task' task.id %}">Toggle</a>
-            <a href="{% url 'delete_task' task.id %}">Delete</a>
-        </li>
+            <a href="{% url 'toggle_task' task.id %}"
+               class="toggle-btn">
+                {% if task.completed %}
+                    Undo
+                {% else %}
+                    Complete
+                {% endif %}
+            </a>
 
-        {% empty %}
-        <li>No tasks yet.</li>
-        {% endfor %}
-    </ul>
+            <a href="{% url 'delete_task' task.id %}"
+               class="delete-btn">
+                Delete
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            No tasks yet. Add your first task!
+        </div>
+
+    {% endfor %}
+
+    <div class="docker-info">
+        Persistent storage using Docker Volume • SQLite Database
+    </div>
+
+</div>
 
 </body>
 </html>
